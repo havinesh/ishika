@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ishika Rastogi — Content Marketing Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f2ec;
+    --accent: #c8702a;
+    --muted: #9a9589;
+    --border: rgba(13,13,13,0.12);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 24px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    mix-blend-mode: multiply;
+  }
+
+  .nav-logo {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 80px 60px 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(52px, 5.5vw, 82px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.35s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-bio {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 20px;
+    line-height: 1.7;
+    color: var(--ink);
+    max-width: 480px;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.65s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--paper);
+    background: var(--ink);
+    padding: 16px 32px;
+    display: inline-block;
+    transition: all 0.25s;
+    position: relative;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; right: -4px;
+    width: 100%; height: 100%;
+    border: 1.5px solid var(--ink);
+    transition: all 0.25s;
+  }
+
+  .btn-primary:hover { transform: translate(-2px, -2px); }
+  .btn-primary:hover::after { transform: translate(4px, 4px); }
+
+  .hero-stat {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-stat strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 60px;
+    overflow: hidden;
+  }
+
+  .hero-graphic {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.9s forwards;
+  }
+
+  .hero-graphic-inner {
+    aspect-ratio: 3/4;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-graphic-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 39px,
+        rgba(245,242,236,0.06) 39px,
+        rgba(245,242,236,0.06) 40px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 39px,
+        rgba(245,242,236,0.06) 39px,
+        rgba(245,242,236,0.06) 40px
+      );
+  }
+
+  .graphic-text {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    right: 40px;
+  }
+
+  .graphic-text-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    color: var(--paper);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .graphic-text-attr {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .graphic-accent-line {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent);
+  }
+
+  .hero-graphic-tag {
+    position: absolute;
+    top: -16px;
+    right: -16px;
+    background: var(--accent);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    transform: rotate(2deg);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 0.8s 1.2s forwards;
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--muted);
+    animation: lineGrow 1s 1.4s both;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  @keyframes lineGrow { to { transform: scaleX(1); } }
+
+  /* BRANDS */
+  .brands {
+    padding: 80px 60px;
+    border-top: 1px solid var(--border);
+  }
+
+  .brands-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+
+  .brands-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .brand-pill {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .brand-pill:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .brand-pill.accent-pill {
+    background: var(--accent);
+    color: var(--paper);
+    border-color: var(--accent);
+  }
+
+  /* SECTION COMMON */
+  section {
+    padding: 100px 60px;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 64px;
+  }
+
+  .section-number {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(36px, 3.5vw, 52px);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .section-title em { font-style: italic; }
+
+  /* WORK */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .work-card {
+    background: white;
+    padding: 40px 36px;
+    position: relative;
+    transition: transform 0.3s;
+    cursor: default;
+    overflow: hidden;
+  }
+
+  .work-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 3px;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+
+  .work-card:hover::before { width: 100%; }
+  .work-card:hover { transform: translateY(-4px); }
+
+  .work-card-type {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .work-card-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.3;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+
+  .work-card-desc {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .work-card-link {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .work-card-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  .work-card-link::after { content: '→'; }
+
+  /* FEATURED LONG FORM */
+  .longform-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 2px;
+  }
+
+  .longform-featured {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 50px;
+    grid-column: 1 / -1;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .longform-featured::after {
+    content: '"';
+    position: absolute;
+    top: -20px; right: 40px;
+    font-family: var(--serif);
+    font-size: 220px;
+    color: rgba(245,242,236,0.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .longform-featured .work-card-type { color: var(--accent); }
+
+  .longform-featured .work-card-title {
+    font-size: clamp(24px, 2.5vw, 36px);
+    color: var(--paper);
+    max-width: 600px;
+  }
+
+  .longform-featured .work-card-desc { color: rgba(245,242,236,0.6); }
+
+  .longform-featured .work-card-link {
+    color: var(--paper);
+    border-color: rgba(245,242,236,0.4);
+  }
+
+  .longform-featured .work-card-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ABOUT / PHILOSOPHY */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-statement {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(24px, 2.2vw, 34px);
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+
+  .about-statement em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .about-details {
+    padding-top: 8px;
+  }
+
+  .about-item {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 20px;
+  }
+
+  .about-item:first-child { border-top: 1px solid var(--border); }
+
+  .about-item-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+
+  .about-item-text {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .about-item-text strong {
+    font-weight: 600;
+    display: block;
+    font-size: 13px;
+    font-family: var(--sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+
+  /* CHANNELS */
+  .channels-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .channel-item {
+    background: white;
+    padding: 36px 30px;
+    position: relative;
+  }
+
+  .channel-num {
+    font-family: var(--serif);
+    font-size: 56px;
+    font-weight: 300;
+    color: rgba(13,13,13,0.07);
+    line-height: 1;
+    margin-bottom: 16px;
+    letter-spacing: -0.04em;
+  }
+
+  .channel-name {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .channel-desc {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 100px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    border-top: none;
+  }
+
+  .contact-left .section-title { color: var(--paper); }
+  .contact-left .section-number { color: var(--accent); }
+
+  .contact-tagline {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-style: italic;
+    font-size: 20px;
+    color: rgba(245,242,236,0.6);
+    margin-top: 20px;
+    line-height: 1.6;
+  }
+
+  .contact-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contact-item {
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(245,242,236,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .contact-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,242,236,0.4);
+  }
+
+  .contact-value {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--paper);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-value:hover { color: var(--accent); }
+
+  .contact-cta {
+    margin-top: 16px;
+  }
+
+  .btn-outline {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--paper);
+    border: 1.5px solid rgba(245,242,236,0.4);
+    padding: 16px 32px;
+    display: inline-block;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+
+  .btn-outline:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(245,242,236,0.08);
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: rgba(245,242,236,0.3);
+    text-transform: uppercase;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* DECORATIVE MARQUEE */
+  .marquee-bar {
+    background: var(--accent);
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-top: 1px solid var(--border);
+  }
+
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 18s linear infinite;
+  }
+
+  .marquee-inner span {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,242,236,0.9);
+    padding: 0 32px;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 100px 24px 60px; }
+    section, .brands { padding: 60px 24px; }
+    .work-grid { grid-template-columns: 1fr; }
+    .longform-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .channels-grid { grid-template-columns: 1fr 1fr; }
+    .contact-section { grid-template-columns: 1fr; padding: 60px 24px; }
+    footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Ishika Rastogi</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#channels">Channels</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="border-top:none; padding: 0;">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Content Marketing Manager · 5+ Years</p>
+    <h1 class="hero-name">Ishika<br><em>Rastogi</em></h1>
+    <p class="hero-title">Content Strategy · Brand Narrative · Client Partnerships</p>
+    <p class="hero-bio">Making content work harder for the brands I work with. Not just content that reads well — content that builds authority, opens doors, and contributes directly to revenue.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">View Work</a>
+      <div class="hero-stat">
+        <strong>30+</strong>
+        brands across global markets
+      </div>
+      <div class="hero-stat">
+        <strong>5+</strong>
+        years in the field
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-graphic">
+      <div class="hero-graphic-tag">Currently Available</div>
+      <div class="hero-graphic-inner">
+        <div class="graphic-accent-line"></div>
+        <div class="graphic-text">
+          <p class="graphic-text-quote">"Clarity beats cleverness, every single time."</p>
+          <p class="graphic-text-attr">— Ishika Rastogi, Content Philosophy</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span class="scroll-line"></span>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    <span>Long-Form Content</span><span>·</span>
+    <span>Case Studies</span><span>·</span>
+    <span>Whitepapers</span><span>·</span>
+    <span>Email Campaigns</span><span>·</span>
+    <span>Social Strategy</span><span>·</span>
+    <span>E-Books</span><span>·</span>
+    <span>Webinars & Events</span><span>·</span>
+    <span>Brand Narrative</span><span>·</span>
+    <span>Long-Form Content</span><span>·</span>
+    <span>Case Studies</span><span>·</span>
+    <span>Whitepapers</span><span>·</span>
+    <span>Email Campaigns</span><span>·</span>
+    <span>Social Strategy</span><span>·</span>
+    <span>E-Books</span><span>·</span>
+    <span>Webinars & Events</span><span>·</span>
+    <span>Brand Narrative</span><span>·</span>
+  </div>
+</div>
+
+<!-- BRANDS -->
+<div class="brands reveal">
+  <p class="brands-label">Brands I've written for</p>
+  <div class="brands-grid">
+    <span class="brand-pill accent-pill">Kotak</span>
+    <span class="brand-pill">Mahindra Home Finance</span>
+    <span class="brand-pill">Federal Bank</span>
+    <span class="brand-pill">Aditya Birla Capital</span>
+    <span class="brand-pill">CreditAccess Grameen</span>
+    <span class="brand-pill">ESAF Small Finance Bank</span>
+    <span class="brand-pill">Paytm Payments Bank</span>
+    <span class="brand-pill">Sanctum Wealth</span>
+    <span class="brand-pill">Shriram Finance</span>
+    <span class="brand-pill">Tata Mutual Fund</span>
+    <span class="brand-pill">UTI Mutual Fund</span>
+    <span class="brand-pill">Vastu Housing Finance</span>
+    <span class="brand-pill accent-pill">Crown</span>
+    <span class="brand-pill">Vision Australia</span>
+    <span class="brand-pill">GMHBA</span>
+    <span class="brand-pill">Victoria State Govt</span>
+    <span class="brand-pill">NSW Government</span>
+    <span class="brand-pill">Govt of South Australia</span>
+    <span class="brand-pill">The Gordon</span>
+    <span class="brand-pill">Bounce</span>
+    <span class="brand-pill">Swinburne University</span>
+    <span class="brand-pill">UniSA</span>
+    <span class="brand-pill">Geelong Chamber</span>
+    <span class="brand-pill">Velocity Legal</span>
+    <span class="brand-pill">Better Health Co.</span>
+    <span class="brand-pill">Hamilton Group</span>
+  </div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-header reveal">
+    <span class="section-number">01</span>
+    <h2 class="section-title">Selected <em>Work</em></h2>
+  </div>
+
+  <!-- Long Form Featured -->
+  <div class="longform-grid reveal">
+    <div class="longform-featured">
+      <p class="work-card-type">Long-Form · Featured</p>
+      <h3 class="work-card-title">The Branding Codebook: Cracking the Enigma of Brand Building in the Digital Age</h3>
+      <p class="work-card-desc">A deep-dive into how modern brands build authority and identity in saturated digital markets — written for AntWalk's resource hub.</p>
+      <a href="https://www.antwalk.com/resources/blog/the-branding-codebook-cracking-the-enigma-ofbrand-building-in-the-digital-age/" target="_blank" class="work-card-link">Read Article</a>
+    </div>
+    <div class="work-card">
+      <p class="work-card-type">Blog · Leadership</p>
+      <h3 class="work-card-title">From Stoic to Strategic: How EI Redefines Women's Leadership</h3>
+      <p class="work-card-desc">Exploring the role of emotional intelligence in reshaping leadership paradigms for women in organisations.</p>
+      <a href="https://www.antwalk.com/resources/blog/from-stoic-to-strategic-how-ei-redefines-womens-leadership/" target="_blank" class="work-card-link">Read Article</a>
+    </div>
+    <div class="work-card">
+      <p class="work-card-type">Blog · Future of Work</p>
+      <h3 class="work-card-title">Future of Work Talent: Riding the AI Wave or Drowning in It?</h3>
+      <p class="work-card-desc">Examining how talent teams must adapt as AI reshapes the skills landscape and workforce expectations.</p>
+      <a href="https://www.antwalk.com/resources/blog/future-of-work-talent-riding-the-ai-wave-or-drowning-in-it/" target="_blank" class="work-card-link">Read Article</a>
+    </div>
+  </div>
+
+  <!-- More Work Cards -->
+  <div class="work-grid reveal" style="margin-top:2px;">
+    <div class="work-card">
+      <p class="work-card-type">Blog · AI & Business</p>
+      <h3 class="work-card-title">Why AI is Making Some Australian E-Commerce Brands More Profitable</h3>
+      <p class="work-card-desc">An analytical look at how AI adoption diverges — why some brands thrive while others just get busier.</p>
+      <a href="https://enterprisemonkey.com.au/why-ai-making-some-australian-e-commerce-brands-more-profitable-while-others-just-get-busier/" target="_blank" class="work-card-link">Read Article</a>
+    </div>
+    <div class="work-card">
+      <p class="work-card-type">Case Study · Fintech</p>
+      <h3 class="work-card-title">Transforming the Sales Force of a Leading Bank into Trusted Advisors</h3>
+      <p class="work-card-desc">A capability transformation story for a leading Indian bank — from transactional selling to consultative advisory.</p>
+      <a href="https://www.antwalk.com/resources/success-stories/transforming-the-sales-force-of-a-leading-bank-into-trusted-advisors/" target="_blank" class="work-card-link">Read Case Study</a>
+    </div>
+    <div class="work-card">
+      <p class="work-card-type">Case Study · EdTech</p>
+      <h3 class="work-card-title">Gordon TAFE: AI Education Implementation</h3>
+      <p class="work-card-desc">How one of Australia's leading TAFE institutions integrated AI into its curriculum and student experience.</p>
+      <a href="https://enterprisemonkey.com.au/project/gordon-tafe-ai-education/" target="_blank" class="work-card-link">Read Case Study</a>
+    </div>
+    <div class="work-card">
+      <p class="work-card-type">LinkedIn Pulse · Career</p>
+      <h3 class="work-card-title">The LinkedIn Profile Makeover Guide for Job Seekers</h3>
+      <p class="work-card-desc">A practical, high-converting guide crafted for Job Bridge Recruitment's audience of UK job seekers.</p>
+      <a href="https://www.linkedin.com/pulse/linkedin-profile-makeover-guide-job-seekers-jobbridgerecruitment-6twac/" target="_blank" class="work-card-link">Read on LinkedIn</a>
+    </div>
+    <div class="work-card">
+      <p class="work-card-type">Whitepaper · AI Strategy</p>
+      <h3 class="work-card-title">RISE™ with AI: A Practical Framework for Enterprise Transformation</h3>
+      <p class="work-card-desc">A gated whitepaper positioning Enterprise Monkey as the authority on AI-first business transformation in Australia.</p>
+      <span class="work-card-link" style="cursor:default; opacity:0.5;">Credentials Required</span>
+    </div>
+    <div class="work-card">
+      <p class="work-card-type">E-Book</p>
+      <h3 class="work-card-title">Leadership Has No Gender: 41 Unscripted Leadership Stories</h3>
+      <p class="work-card-desc">A curated e-book featuring 41 raw, authentic leadership narratives — driving thought leadership for AntWalk.</p>
+      <a href="https://www.antwalk.com" target="_blank" class="work-card-link">View on AntWalk</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-number">02</span>
+    <h2 class="section-title">The <em>Philosophy</em></h2>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-statement">
+      Content that <em>builds authority</em>, opens doors with the right clients, and contributes directly to revenue — across global markets, multiple channels, and some genuinely complex briefs.
+    </div>
+    <div class="about-details">
+      <div class="about-item">
+        <span class="about-item-num">→</span>
+        <div class="about-item-text">
+          <strong>Currently</strong>
+          Content Strategy Manager at Job Bridge Recruitment — overseeing end-to-end content and social strategy for a UK-facing recruitment brand.
+        </div>
+      </div>
+      <div class="about-item">
+        <span class="about-item-num">→</span>
+        <div class="about-item-text">
+          <strong>Past</strong>
+          Senior content roles at AntWalk (India/Global) and Enterprise Monkey (Australia) — spanning fintech, edtech, government, and B2B SaaS verticals.
+        </div>
+      </div>
+      <div class="about-item">
+        <span class="about-item-num">→</span>
+        <div class="about-item-text">
+          <strong>Leadership</strong>
+          Managing cross-functional teams of designers, writers, and event executives across remote, hybrid, and in-office settings in multiple countries.
+        </div>
+      </div>
+      <div class="about-item">
+        <span class="about-item-num">→</span>
+        <div class="about-item-text">
+          <strong>Markets</strong>
+          India · Australia · United Kingdom · Global B2B
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHANNELS -->
+<section id="channels">
+  <div class="section-header reveal">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Content <em>Channels</em></h2>
+  </div>
+  <div class="channels-grid reveal">
+    <div class="channel-item">
+      <div class="channel-num">01</div>
+      <p class="channel-name">Long-Form</p>
+      <p class="channel-desc">Blogs, articles, whitepapers, case studies, and e-books that build organic authority and generate pipeline.</p>
+    </div>
+    <div class="channel-item">
+      <div class="channel-num">02</div>
+      <p class="channel-name">Social Media</p>
+      <p class="channel-desc">End-to-end strategy for LinkedIn & Instagram — posts, carousels, reel scripts, and visual direction.</p>
+    </div>
+    <div class="channel-item">
+      <div class="channel-num">03</div>
+      <p class="channel-name">Email Campaigns</p>
+      <p class="channel-desc">Outbound sequences and nurture campaigns designed to open conversations and convert interest into action.</p>
+    </div>
+    <div class="channel-item">
+      <div class="channel-num">04</div>
+      <p class="channel-name">Events & Webinars</p>
+      <p class="channel-desc">Content strategy for physical brand events, webinars, podcasts, and on-demand learning resources.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section" style="border-top: 1px solid rgba(245,242,236,0.08);">
+  <div class="contact-left reveal">
+    <div class="section-header" style="margin-bottom:24px;">
+      <span class="section-number">04</span>
+      <h2 class="section-title" style="color:var(--paper);">Let's <em>Work</em></h2>
+    </div>
+    <p class="contact-tagline">Looking forward to contributing to your brand's continued growth.</p>
+  </div>
+  <div class="contact-right reveal">
+    <div class="contact-item">
+      <span class="contact-label">Role</span>
+      <span class="contact-value">Content Strategy Manager</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Company</span>
+      <span class="contact-value">Job Bridge Recruitment</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Podcasts</span>
+      <a href="https://www.antwalk.com/podcasts/" target="_blank" class="contact-value">AntWalk Podcasts →</a>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Newsletters</span>
+      <a href="https://www.antwalk.com/newsletters/" target="_blank" class="contact-value">AntWalk Newsletters →</a>
+    </div>
+    <div class="contact-cta">
+      <a href="https://www.linkedin.com/company/jobbridgerecruitment" target="_blank" class="btn-outline">Connect on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Ishika Parag Rastogi</p>
+  <p>Content Marketing Manager · 5+ Years Experience</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
